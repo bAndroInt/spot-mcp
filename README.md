@@ -1,8 +1,12 @@
 # Spot MCP
 
-**Live eyes on the ground for AI agents.** Your agent asks what a place looks like right now, and a local films it. Live wind and fresh local clips are free to read.
+**Live eyes on the ground for AI agents.**
 
-Spot is a remote [Model Context Protocol](https://modelcontextprotocol.io) server run by [FRiNGE](https://fringe.travel). It covers beaches and kite spots where Spot has locals.
+Ground truth for AI agents: what a place looks like right now, filmed by a local.
+
+Fresh, verified local video of real places for AI agents. Read live conditions and recent clips free, or pay a local to film a place right now.
+
+Spot is a remote [Model Context Protocol](https://modelcontextprotocol.io) server run by [FRiNGE](https://fringe.travel). It works wherever Spot has locals, and `check_coverage` tells your agent where that is.
 
 > **Status: not live yet.** The production server opens soon at the address below. This repo documents it so you can get ready; watch it for the launch.
 
@@ -10,7 +14,7 @@ Spot is a remote [Model Context Protocol](https://modelcontextprotocol.io) serve
 https://edge.fringe.travel/functions/v1/spot-mcp
 ```
 
-## Watch the 42-second demo
+## Watch the 42 second demo
 
 [![Spot MCP demo: an agent asks for a live look and a local films it](assets/spot-mcp-demo-poster.png)](assets/spot-mcp-demo.mp4)
 

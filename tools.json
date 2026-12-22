@@ -60,7 +60,7 @@
     },
     {
       "name": "request_live_look",
-      "description": "Ask a local to film a Spot right now and answer your question. Holds max_price_usd from your credits; charged only when a local's clip is verified as filmed for this ask (they say two words we pick out loud, and we check the place), refunded otherwise. Needs an API key.",
+      "description": "Asynchronous: ask a local to film a Spot and answer your question. Returns immediately with a request_id and status link at fringe.travel/look/<id>; a real local films the clip, typically in minutes, not seconds. Call check_coverage first for current active locals and typical turnaround, and get_spot_conditions first in case a fresh recent clip is already available instantly. Use webhook_url or poll get_live_look_status instead of waiting inside one turn. Holds max_price_usd from your credits; charged only when a local's clip is verified as filmed for this ask (they say two words we pick out loud, and we check the place). Unfulfilled requests auto-refund when timeout_min expires. Needs an API key.",
       "inputSchema": {
         "type": "object",
         "properties": {

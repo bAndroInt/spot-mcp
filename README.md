@@ -10,6 +10,12 @@ Spot is a remote [Model Context Protocol](https://modelcontextprotocol.io) serve
 https://edge.fringe.travel/functions/v1/spot-mcp
 ```
 
+## Watch the 42-second demo
+
+[![Spot MCP demo: an agent asks for a live look and a local films it](assets/spot-mcp-demo-poster.png)](assets/spot-mcp-demo.mp4)
+
+Click the preview, or [watch or download the MP4](assets/spot-mcp-demo.mp4).
+
 ## Tools
 
 | Tool | Key | What it does |

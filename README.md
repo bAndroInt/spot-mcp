@@ -30,6 +30,12 @@ Every tool finds the place from `location` (a Spot, beach or venue name), from `
 
 ## How a live look works
 
+### Response time & async flow
+
+`get_spot_conditions` returns live wind and any recent local clips **instantly** (zero wait).
+
+`request_live_look` is **async** because a real person on the ground films it: the tool call returns immediately with a `request_id` and a public `fringe.travel/look/<id>` page, and verified footage typically arrives in minutes depending on local coverage (check `check_coverage` first). Always-on agents can pass a `webhook_url` or poll `get_live_look_status`; single-turn chat apps can share the live link and check back. If nobody fulfills before `timeout_min`, the hold refunds in full.
+
 1. Your agent calls `request_live_look` with a question and the price it will pay, from $3 to $500 ($5 is typical). That amount is held from your credits.
 2. Locals near the Spot see the ask in the Spot app, and one of them films a short clip.
 3. The clip is checked on our servers before anything is charged. The local says two words we pick for your ask out loud, so the clip can only have been filmed for it, and we check that it shows the place and answers the question.

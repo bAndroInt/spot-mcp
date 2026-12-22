@@ -2,9 +2,9 @@
 
 **Live eyes on the ground for AI agents.**
 
-Ground truth for AI agents: what a place looks like right now, filmed by a local.
+Ground truth: what a place looks like right now, filmed by a local.
 
-Fresh, verified local video of real places for AI agents. Read live conditions and recent clips free, or pay a local to film a place right now.
+Fresh, verified local video of real places. Read live conditions and recent clips free, or pay a local to film a place right now.
 
 Spot is a remote [Model Context Protocol](https://modelcontextprotocol.io) server run by [FRiNGE](https://fringe.travel). It works wherever Spot has locals, and `check_coverage` tells your agent where that is.
 

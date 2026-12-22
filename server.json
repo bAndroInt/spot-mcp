@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bAndroInt/spot-mcp",
+  "title": "Spot: live eyes on the ground",
+  "description": "Live wind and fresh local clips for beaches and kite spots, free. With a key, ask a local to film a place right now; pay only for a verified clip.",
+  "version": "0.1.0",
+  "websiteUrl": "https://fringe.travel/mcp",
+  "repository": { "url": "https://github.com/bAndroInt/spot-mcp", "source": "github" },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://edge.fringe.travel/functions/v1/spot-mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <YOUR_API_KEY> from fringe.travel/mcp. Leave it out to use the free tools only.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

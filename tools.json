@@ -1,0 +1,148 @@
+{
+  "tools": [
+    {
+      "name": "get_spot_conditions",
+      "description": "Free, no key needed. Live wind (where a sensor exists) and the newest local clips with their ages for a Spot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Spot, beach or venue name, e.g. 'Bulabog Beach, Boracay'"
+          },
+          "lat": {
+            "type": "number",
+            "description": "Optional latitude to pick the nearest Spot"
+          },
+          "lng": {
+            "type": "number",
+            "description": "Optional longitude to pick the nearest Spot"
+          },
+          "spot_id": {
+            "type": "string",
+            "description": "Exact Spot id from an earlier result's candidates"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "check_coverage",
+      "description": "Free, no key needed. Whether local Vibers can film this Spot now, how fast they usually do, and the price range.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Spot, beach or venue name, e.g. 'Bulabog Beach, Boracay'"
+          },
+          "lat": {
+            "type": "number",
+            "description": "Optional latitude to pick the nearest Spot"
+          },
+          "lng": {
+            "type": "number",
+            "description": "Optional longitude to pick the nearest Spot"
+          },
+          "spot_id": {
+            "type": "string",
+            "description": "Exact Spot id from an earlier result's candidates"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "request_live_look",
+      "description": "Ask a local to film a Spot right now and answer your question. Holds max_price_usd from your credits; charged only when a local's clip is verified as filmed for this ask (they say two words we pick out loud, and we check the place), refunded otherwise. Needs an API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Spot, beach or venue name, e.g. 'Bulabog Beach, Boracay'"
+          },
+          "lat": {
+            "type": "number",
+            "description": "Optional latitude to pick the nearest Spot"
+          },
+          "lng": {
+            "type": "number",
+            "description": "Optional longitude to pick the nearest Spot"
+          },
+          "spot_id": {
+            "type": "string",
+            "description": "Exact Spot id from an earlier result's candidates"
+          },
+          "question": {
+            "type": "string",
+            "description": "What to look at, e.g. 'Are kites flying and how crowded is the launch?'"
+          },
+          "max_price_usd": {
+            "type": "number",
+            "description": "Price you will pay on delivery, 3 to 500. 5 is typical."
+          },
+          "timeout_min": {
+            "type": "number",
+            "description": "Minutes to wait before refunding, 15 to 240 (default 60)"
+          },
+          "webhook_url": {
+            "type": "string",
+            "description": "Optional public https URL that receives a POST when it is delivered or refunded"
+          }
+        },
+        "required": [
+          "question",
+          "max_price_usd"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_live_look_status",
+      "description": "Free poll for a live look. When fulfilled, returns the answer, observations and the verified clip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "cancel_live_look",
+      "description": "Cancel a live look nobody has claimed yet, with a full refund.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

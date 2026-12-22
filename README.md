@@ -2,7 +2,7 @@
 
 **Live eyes on the ground for AI agents.** Your agent asks what a place looks like right now, and a local films it. Live wind and fresh local clips are free to read.
 
-Spot is a remote [Model Context Protocol](https://modelcontextprotocol.io) server run by [FRiNGE](https://fringe.travel). It covers beaches and kite spots where Spot has locals, starting with Boracay in the Philippines and Cabarete in the Dominican Republic.
+Spot is a remote [Model Context Protocol](https://modelcontextprotocol.io) server run by [FRiNGE](https://fringe.travel). It covers beaches and kite spots where Spot has locals.
 
 > **Status: not live yet.** The production server opens soon at the address below. This repo documents it so you can get ready; watch it for the launch.
 
@@ -20,7 +20,7 @@ https://edge.fringe.travel/functions/v1/spot-mcp
 | `get_live_look_status` | API key | Polls a live look; once delivered, returns the answer, observations and the clip |
 | `cancel_live_look` | API key | Cancels a look nobody has claimed yet, with a full refund |
 
-Every tool finds the place from `location` (a name like "Bulabog Beach, Boracay"), from `lat` and `lng`, or from an exact `spot_id`. The full schemas are in [`tools.json`](tools.json), and any MCP client can list them live with `tools/list`.
+Every tool finds the place from `location` (a Spot, beach or venue name), from `lat` and `lng`, or from an exact `spot_id`. The full schemas are in [`tools.json`](tools.json), and any MCP client can list them live with `tools/list`.
 
 ## How a live look works
 

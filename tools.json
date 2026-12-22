@@ -8,7 +8,7 @@
         "properties": {
           "location": {
             "type": "string",
-            "description": "Spot, beach or venue name, e.g. 'Bulabog Beach, Boracay'"
+            "description": "Spot, beach or venue name, e.g. 'Main Beach'"
           },
           "lat": {
             "type": "number",
@@ -37,7 +37,7 @@
         "properties": {
           "location": {
             "type": "string",
-            "description": "Spot, beach or venue name, e.g. 'Bulabog Beach, Boracay'"
+            "description": "Spot, beach or venue name, e.g. 'Main Beach'"
           },
           "lat": {
             "type": "number",
@@ -66,7 +66,7 @@
         "properties": {
           "location": {
             "type": "string",
-            "description": "Spot, beach or venue name, e.g. 'Bulabog Beach, Boracay'"
+            "description": "Spot, beach or venue name, e.g. 'Main Beach'"
           },
           "lat": {
             "type": "number",

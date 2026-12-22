@@ -6,7 +6,7 @@ curl https://api.x.ai/v1/responses \
   -H "Content-Type: application/json" \
   -d '{
     "model": "<GROK_MODEL>",
-    "input": "Is it windy at Bulabog Beach right now?",
+    "input": "Is it windy at Main Beach right now?",
     "tools": [{
       "type": "mcp",
       "server_label": "spot",

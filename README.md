@@ -46,7 +46,7 @@ claude mcp add --transport http spot https://edge.fringe.travel/functions/v1/spo
   --header "Authorization: Bearer <YOUR_API_KEY>"
 ```
 
-### Cursor, Claude Desktop and other JSON configs
+### Cursor and other JSON configs
 
 ```json
 {
@@ -63,13 +63,66 @@ claude mcp add --transport http spot https://edge.fringe.travel/functions/v1/spo
 
 Both take Spot as a remote MCP tool. See [`examples/grok.sh`](examples/grok.sh) and [`examples/openai.sh`](examples/openai.sh).
 
-### ChatGPT app
+### Claude app and ChatGPT app
 
-Add a custom MCP server with the address above and choose No authentication. That gives you the free tools; live looks need a key, so use the OpenAI API for those for now.
+In the Claude app, add a custom connector; in ChatGPT, add a custom MCP server. Give it the address above and no authentication. These forms have no place for a key, so they give you the free tools; for live looks, use Claude Code, Cursor or an API for now.
 
 ### Without a key
 
 Leave out the `Authorization` header and the two free tools still work.
+
+## Use it in a chat
+
+Once Spot is connected, you don't call tools yourself. Ask in plain words and your assistant picks the right tool.
+
+### 1. Check it's connected
+
+In Claude Code, type `/mcp`: Spot should be listed with its five tools. In Cursor, open the MCP settings and look for Spot. Elsewhere, ask your assistant "What Spot tools do you have?"
+
+### 2. Ask about a place, free
+
+> What's the wind like at Main Beach right now?
+
+> Is there a recent clip from Main Beach? How old is it?
+
+> Could a local film Main Beach for me in the next hour?
+
+Your assistant calls `get_spot_conditions` or `check_coverage` and answers with live wind, links to the newest clips and their age, and how fast locals usually answer there.
+
+### 3. Ask for a live look
+
+> Get me a live look at Main Beach: are kites up, and how crowded is the launch? Pay up to $5.
+
+Your assistant calls `request_live_look` and replies with a look id and a link to its page, `https://fringe.travel/look/<id>`. Open that link on your phone to watch it come in.
+
+A look moves through these stages:
+
+| Status | What it means |
+|---|---|
+| `open` | Waiting for a local to claim it |
+| `claimed` | A local is on the way to film it |
+| `verifying` | The clip is in and being checked |
+| `fulfilled` | Delivered: the answer, what the local saw, and the clip |
+| `expired` | Nobody filmed it in time; the hold came back in full |
+| `refunded` | You cancelled it; the hold came back in full |
+
+### 4. Follow it up
+
+> Check on my live look.
+
+> Is my Main Beach look done yet?
+
+> Cancel my live look.
+
+Your assistant calls `get_live_look_status` or `cancel_live_look`. Assistants don't watch in the background, so ask again in a few minutes, or pass a `webhook_url` if your app should be told.
+
+### Tips
+
+* **Name the price.** "Pay up to $5" sets `max_price_usd`. Without it, your assistant has to guess or ask you.
+* **Ask one clear thing.** "Are kites up and how crowded is the launch?" gets a better clip than "What's it like?"
+* **Give the place as people call it**, or coordinates. If more than one Spot matches, the tool returns the candidates and your assistant picks one or asks you.
+* **Give it time.** Set `timeout_min` from 15 to 240 minutes (60 by default). A longer window gives more locals a chance to reach it.
+* **Keep approvals on for paid calls.** Most clients ask before running a tool. Let the free ones run, and keep confirming `request_live_look`, since it holds credits.
 
 ## REST
 
